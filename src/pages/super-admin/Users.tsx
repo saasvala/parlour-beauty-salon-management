@@ -49,6 +49,7 @@ const SuperAdminUsers = () => {
             {loading ? (
               <div className="flex justify-center py-12"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" /></div>
             ) : (
+              <div className="overflow-x-auto">
               <Table>
                 <TableHeader><TableRow>
                   <TableHead>Name</TableHead><TableHead>Email</TableHead><TableHead>Roles</TableHead><TableHead>Joined</TableHead>
@@ -64,6 +65,7 @@ const SuperAdminUsers = () => {
                   ))}
                 </TableBody>
               </Table>
+              </div>
             )}
           </CardContent>
         </Card>

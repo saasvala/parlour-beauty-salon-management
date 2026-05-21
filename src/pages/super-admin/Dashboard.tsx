@@ -202,6 +202,7 @@ const SuperAdminDashboard = () => {
                 <p>No salons registered yet</p>
               </div>
             ) : (
+              <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -263,6 +264,7 @@ const SuperAdminDashboard = () => {
                   ))}
                 </TableBody>
               </Table>
+              </div>
             )}
           </CardContent>
         </Card>

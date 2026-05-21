@@ -21,6 +21,7 @@ const SuperAdminServices = () => {
         </div>
         <Card><CardContent className="p-0">
           {loading ? <div className="flex justify-center py-12"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" /></div> : (
+            <div className="overflow-x-auto">
             <Table>
               <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Category</TableHead><TableHead>Duration</TableHead><TableHead>Price</TableHead><TableHead>Status</TableHead></TableRow></TableHeader>
               <TableBody>
@@ -35,6 +36,7 @@ const SuperAdminServices = () => {
                 ))}
               </TableBody>
             </Table>
+            </div>
           )}
         </CardContent></Card>
       </div>
