@@ -61,6 +61,7 @@ const SuperAdminSubscriptions = () => {
           <h2 className="font-semibold mb-3">Salon subscriptions</h2>
           <Card>
             <CardContent className="p-0">
+              <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -81,6 +82,7 @@ const SuperAdminSubscriptions = () => {
                   ))}
                 </TableBody>
               </Table>
+              </div>
             </CardContent>
           </Card>
         </div>
