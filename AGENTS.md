@@ -1,0 +1,1 @@
+Record database schema changes as Drizzle custom migrations because the migration tool applies and journals them.
