@@ -27,6 +27,7 @@ export type Database = {
           started_at: string | null
           status: Database["public"]["Enums"]["appointment_status"] | null
         }
+        ComputedFields: never
         Insert: {
           appointment_id: string
           completed_at?: string | null
@@ -97,6 +98,7 @@ export type Database = {
           total_amount: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           appointment_date: string
           branch_id?: string | null
@@ -186,6 +188,7 @@ export type Database = {
           updated_at: string
           working_hours: Json | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city?: string | null
@@ -237,6 +240,7 @@ export type Database = {
           purchase_date: string
           remaining_uses: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_id: string
@@ -294,6 +298,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -353,6 +358,7 @@ export type Database = {
           salon_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -398,6 +404,7 @@ export type Database = {
           salon_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           branch_id?: string | null
@@ -462,6 +469,7 @@ export type Database = {
           unit: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           branch_id?: string | null
           category_id?: string | null
@@ -531,6 +539,7 @@ export type Database = {
           name: string
           salon_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -567,6 +576,7 @@ export type Database = {
           quantity: number
           transaction_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -611,6 +621,7 @@ export type Database = {
           tax_percentage: number | null
           total_amount: number
         }
+        ComputedFields: never
         Insert: {
           appointment_id: string
           created_at?: string
@@ -669,6 +680,7 @@ export type Database = {
           type: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action_url?: string | null
           created_at?: string
@@ -698,6 +710,7 @@ export type Database = {
           quantity: number | null
           service_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           package_id: string
@@ -744,6 +757,7 @@ export type Database = {
           updated_at: string
           validity_days: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -800,6 +814,7 @@ export type Database = {
           transaction_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           appointment_id: string
@@ -853,6 +868,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -884,6 +900,7 @@ export type Database = {
           review: string | null
           salon_id: string
         }
+        ComputedFields: never
         Insert: {
           appointment_id?: string | null
           created_at?: string
@@ -954,6 +971,7 @@ export type Database = {
             | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city?: string | null
@@ -1027,6 +1045,7 @@ export type Database = {
           salon_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -1077,6 +1096,7 @@ export type Database = {
           salon_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_id?: string | null
           created_at?: string
@@ -1141,6 +1161,7 @@ export type Database = {
           user_id: string
           working_hours: Json | null
         }
+        ComputedFields: never
         Insert: {
           base_salary?: number | null
           branch_id?: string | null
@@ -1201,6 +1222,7 @@ export type Database = {
           staff_id: string
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           check_in?: string | null
           check_out?: string | null
@@ -1238,6 +1260,7 @@ export type Database = {
           service_id: string
           staff_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1281,6 +1304,7 @@ export type Database = {
           price_yearly: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -1316,6 +1340,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
