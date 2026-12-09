@@ -1,1 +1,2 @@
 Record database schema changes as Drizzle custom migrations because the migration tool applies and journals them.
+Keep AI prompts and Gateway calls in authenticated Edge Functions, loading only the signed-in salon’s catalog there to protect credentials and isolate tenants.

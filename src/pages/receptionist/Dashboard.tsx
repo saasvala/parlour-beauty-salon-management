@@ -38,6 +38,7 @@ import {
 import { motion } from 'framer-motion';
 import { format } from 'date-fns';
 import { Appointment, Customer, Service, Staff, AppointmentStatus } from '@/types/database';
+import { ServiceRecommendationsDialog } from '@/components/receptionist/ServiceRecommendationsDialog';
 
 const ReceptionistDashboard = () => {
   const { salon, staff } = useAuth();
@@ -320,76 +321,79 @@ const ReceptionistDashboard = () => {
               className="pl-10"
             />
           </div>
-          <Dialog open={isWalkinDialogOpen} onOpenChange={setIsWalkinDialogOpen}>
-            <DialogTrigger asChild>
-              <Button className="btn-gradient">
-                <Plus className="w-4 h-4 mr-2" />
-                Walk-in Booking
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>New Walk-in Booking</DialogTitle>
-              </DialogHeader>
-              <div className="space-y-4 pt-4">
-                <div className="space-y-2">
-                  <Label>Customer Name *</Label>
-                  <Input
-                    placeholder="Enter customer name"
-                    value={walkinForm.customerName}
-                    onChange={(e) => setWalkinForm(prev => ({ ...prev, customerName: e.target.value }))}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label>Phone Number *</Label>
-                  <Input
-                    placeholder="Enter phone number"
-                    value={walkinForm.customerPhone}
-                    onChange={(e) => setWalkinForm(prev => ({ ...prev, customerPhone: e.target.value }))}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label>Service *</Label>
-                  <Select
-                    value={walkinForm.serviceId}
-                    onValueChange={(value) => setWalkinForm(prev => ({ ...prev, serviceId: value }))}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select a service" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {services.map((service) => (
-                        <SelectItem key={service.id} value={service.id}>
-                          {service.name} - ₹{service.price}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="space-y-2">
-                  <Label>Assign Staff (Optional)</Label>
-                  <Select
-                    value={walkinForm.staffId}
-                    onValueChange={(value) => setWalkinForm(prev => ({ ...prev, staffId: value }))}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select staff member" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {staffList.map((s) => (
-                        <SelectItem key={s.id} value={s.id}>
-                          {s.profile?.full_name || 'Staff'}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <Button onClick={handleWalkinBooking} className="w-full btn-gradient">
-                  Create Walk-in
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <ServiceRecommendationsDialog salonId={salonId} />
+            <Dialog open={isWalkinDialogOpen} onOpenChange={setIsWalkinDialogOpen}>
+              <DialogTrigger asChild>
+                <Button className="btn-gradient">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Walk-in Booking
                 </Button>
-              </div>
-            </DialogContent>
-          </Dialog>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>New Walk-in Booking</DialogTitle>
+                </DialogHeader>
+                <div className="space-y-4 pt-4">
+                  <div className="space-y-2">
+                    <Label>Customer Name *</Label>
+                    <Input
+                      placeholder="Enter customer name"
+                      value={walkinForm.customerName}
+                      onChange={(e) => setWalkinForm(prev => ({ ...prev, customerName: e.target.value }))}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Phone Number *</Label>
+                    <Input
+                      placeholder="Enter phone number"
+                      value={walkinForm.customerPhone}
+                      onChange={(e) => setWalkinForm(prev => ({ ...prev, customerPhone: e.target.value }))}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Service *</Label>
+                    <Select
+                      value={walkinForm.serviceId}
+                      onValueChange={(value) => setWalkinForm(prev => ({ ...prev, serviceId: value }))}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select a service" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {services.map((service) => (
+                          <SelectItem key={service.id} value={service.id}>
+                            {service.name} - ₹{service.price}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Assign Staff (Optional)</Label>
+                    <Select
+                      value={walkinForm.staffId}
+                      onValueChange={(value) => setWalkinForm(prev => ({ ...prev, staffId: value }))}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select staff member" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {staffList.map((s) => (
+                          <SelectItem key={s.id} value={s.id}>
+                            {s.profile?.full_name || 'Staff'}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <Button onClick={handleWalkinBooking} className="w-full btn-gradient">
+                    Create Walk-in
+                  </Button>
+                </div>
+              </DialogContent>
+            </Dialog>
+          </div>
         </div>
 
         {/* Appointments List */}
